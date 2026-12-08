@@ -1,7 +1,7 @@
 services:
   app:
     env_file: devcontainer.env ## Custom environment variables
-    image: mcr.microsoft.com/devcontainers/python:3.15 ## See: https://hub.docker.com/r/microsoft/devcontainers-python
+    image: mcr.microsoft.com/devcontainers/python:3.15-trixie ## Trixie is Debian 13. See: https://hub.docker.com/r/microsoft/devcontainers-python
 
     volumes:
       - ../..:/workspaces:cached
