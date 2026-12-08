@@ -15,7 +15,6 @@
             "extensions": [
                 "ms-python.python",             // Official python support: IntelliSense (Pylance), linting, debugging, code navigation, code formatting, refactoring, variable explorer, test explorer etc.
                 "ms-python.vscode-pylance",     // Advanced static type checking and IntelliSense - catches type errors before runtime
-                "ms-python.mypy-type-checker",  // Type checker integration - ensures type hints are correct
                 "ms-python.debugpy",            // Python debugger - step through code, set breakpoints, inspect variables
                 "bierner.markdown-mermaid",     // Markdown + Mermaid extension. This extension adds Mermaid diagram and flowchart support to VS Code's markdown preview.
                 "EditorConfig.EditorConfig",    // Enable the use of .editorconfig files to specify code style.
@@ -29,7 +28,7 @@
                 "markdown-mermaid.lightModeTheme": "default",  // Mermaid diagrams should use default-mode theme when the user system uses light mode
                 // Python settings
                 //   Do not change ## to # on save
-                "autopep8.args": ["--ignore=E226,E24,W50,W690,E266"]
+                "autopep8.args": ["--ignore=E226,E24,W50,W690,E266,E501"]
             }
         }
     },
