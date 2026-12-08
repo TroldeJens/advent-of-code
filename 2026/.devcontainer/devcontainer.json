@@ -26,7 +26,10 @@
                 "files.eol": "\n",                            // All new files must be LF, not CRLF
                 "json.format.enable": false,                  // If true, json-files are autoformatted in a way does not allow empty lines and internal space. So it is disabled.
                 "markdown-mermaid.darkModeTheme": "dark",     // Mermaid diagrams should use dark-mode theme when the user system uses dark mode
-                "markdown-mermaid.lightModeTheme": "default"  // Mermaid diagrams should use default-mode theme when the user system uses light mode
+                "markdown-mermaid.lightModeTheme": "default",  // Mermaid diagrams should use default-mode theme when the user system uses light mode
+                // Python settings
+                //   Do not change ## to # on save
+                "autopep8.args": ["--ignore=E226,E24,W50,W690,E266"]
             }
         }
     },

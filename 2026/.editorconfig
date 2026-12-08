@@ -15,3 +15,7 @@ max_line_length = off
 [*.md]
 indent_size = 4
 trim_trailing_whitespace = false
+
+## txt files
+[*.txt]
+insert_final_newline = false
