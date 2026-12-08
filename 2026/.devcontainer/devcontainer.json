@@ -1,55 +1,63 @@
 // For format details, see https://aka.ms/devcontainer.json. For config options, see the
 // README at: https://github.com/devcontainers/templates/tree/main/src/postgres
 {
-	"name": "Python",
-	"dockerComposeFile": "docker-compose.yml",
-	"service": "app",
-	"workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "name": "Python",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
 
-	// Features to add to the dev container. More info: https://containers.dev/features.
-	// "features": {},
+  // Features to add to the dev container. More info: https://containers.dev/features.
+  // "features": {},
 
-	// Configure tool-specific properties.
-    "customizations": {
-        "vscode": {
-            "extensions": [
-                "ms-python.python",             // Official python support: IntelliSense (Pylance), linting, debugging, code navigation, code formatting, refactoring, variable explorer, test explorer etc.
-                "ms-python.vscode-pylance",     // Advanced static type checking and IntelliSense - catches type errors before runtime
-                "ms-python.debugpy",            // Python debugger - step through code, set breakpoints, inspect variables
-                "bierner.markdown-mermaid",     // Markdown + Mermaid extension. This extension adds Mermaid diagram and flowchart support to VS Code's markdown preview.
-                "EditorConfig.EditorConfig",    // Enable the use of .editorconfig files to specify code style.
-                "mechatroner.rainbow-csv"       // Rainbow CSV - Highlight columns in CSV and TSV files
-            ],
-            "settings": {
-                "editor.formatOnSave": true,                  // Auto-formats code when you save
-                "files.eol": "\n",                            // All new files must be LF, not CRLF
-                "json.format.enable": false,                  // If true, json-files are autoformatted in a way does not allow empty lines and internal space. So it is disabled.
-                "markdown-mermaid.darkModeTheme": "dark",     // Mermaid diagrams should use dark-mode theme when the user system uses dark mode
-                "markdown-mermaid.lightModeTheme": "default",  // Mermaid diagrams should use default-mode theme when the user system uses light mode
-                // Python settings
-                //   Do not change ## to # on save
-                "autopep8.args": ["--ignore=E226,E24,W50,W690,E266,E501"]
-            }
-        }
-    },
+  // Configure tool-specific properties.
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",             // Official python support: IntelliSense (Pylance), linting, debugging, code navigation, code formatting, refactoring, variable explorer, test explorer etc.
+        "ms-python.vscode-pylance",     // Advanced static type checking and IntelliSense - catches type errors before runtime
+        "ms-python.debugpy",            // Python debugger - step through code, set breakpoints, inspect variables
+        "bierner.markdown-mermaid",     // Markdown + Mermaid extension. This extension adds Mermaid diagram and flowchart support to VS Code's markdown preview.
+        "EditorConfig.EditorConfig",    // Enable the use of .editorconfig files to specify code style.
+        "mechatroner.rainbow-csv"       // Rainbow CSV - Highlight columns in CSV and TSV files
+      ],
+      "settings": {
+        "editor.formatOnSave": true,                    // Auto-formats code when you save
+        "files.eol": "\n",                              // All new files must be LF, not CRLF
+        "json.format.enable": false,                    // If true, json-files are autoformatted in a way does not allow empty lines and internal space. So it is disabled.
+        "markdown-mermaid.darkModeTheme": "dark",       // Mermaid diagrams should use dark-mode theme when the user system uses dark mode
+        "markdown-mermaid.lightModeTheme": "default",   // Mermaid diagrams should use default-mode theme when the user system uses light mode
+        // Python settings
+        //   autopep8 runs on save. Ignored rules (all in the one --ignore list below):
+        //     E226  missing whitespace around arithmetic operator   (allows `2*x`)
+        //     E24   multiple spaces after comma/tab                 (allows aligned columns)
+        //     W50   line break before/after binary operator         (W503/W504, either style is fine)
+        //     W690  deprecated-syntax fixes (legacy 2to3 rule)
+        //     E266  too many leading '#' for block comment          (keeps `##` comments. Without this one all `##` comments become `#`)
+        //     E501  line too long
+        "autopep8.args": [
+          "--indent-size=2",
+          "--ignore=E226,E24,W50,W690,E266,E501"
+        ]
+      }
+    }
+  },
 
-    // Use 'forwardPorts' to make a list of ports inside the container available locally.
-    // This can be used to network with other containers or the host.
-    // "forwardPorts": [5000, 5432],
+  // Use 'forwardPorts' to make a list of ports inside the container available locally.
+  // This can be used to network with other containers or the host.
+  // "forwardPorts": [5000, 5432],
+  // Use 'postCreateCommand' to run commands after the container is created.
+  //   Install python libraries, dotnet tools and run relevant commands.
+  "postCreateCommand": "bash .devcontainer/post_create_commands.sh",
 
-    // Use 'postCreateCommand' to run commands after the container is created.
-    //   Install python libraries, dotnet tools and run relevant commands.
-    "postCreateCommand": "bash .devcontainer/post_create_commands.sh",
+  // Persists the opencode login (auth.json) across container rebuilds.
+  //   Docker creates the named volume automatically, so nothing is required on the host.
+  //   The volume is created root-owned; post_create_commands.sh fixes the ownership.
+  //   Only used when INSTALL_OPENCODE=true in .devcontainer/devcontainer.env.
+  "mounts": [
+    "source=opencode-data,target=/home/vscode/.local/share/opencode,type=volume"
+  ],
 
-    // Persists the opencode login (auth.json) across container rebuilds.
-    //   Docker creates the named volume automatically, so nothing is required on the host.
-    //   The volume is created root-owned; post_create_commands.sh fixes the ownership.
-    //   Only used when INSTALL_OPENCODE=true in .devcontainer/devcontainer.env.
-    "mounts": [
-      "source=opencode-data,target=/home/vscode/.local/share/opencode,type=volume"
-    ],
-
-    // Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
-    // "remoteUser": "root"
-    "remoteUser": "vscode"
+  // Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
+  // "remoteUser": "root"
+  "remoteUser": "vscode"
 }
