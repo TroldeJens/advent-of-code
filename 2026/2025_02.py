@@ -1,3 +1,4 @@
+### Example from 2025
 ### https://adventofcode.com/2025/day/2
 
 ### Globals
