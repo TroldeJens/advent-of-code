@@ -1,0 +1,5 @@
+## Python libraries to be installed by pip.
+##   It is possible to specify requirements as plain names.
+requests
+numpy
+pytest

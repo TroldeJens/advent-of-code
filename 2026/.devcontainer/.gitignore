@@ -1,0 +1,5 @@
+## Do not include devcontainer.env as it may contain confidental data.
+##   Instead, include devcontainer.example.env and tell users to use that as a template to their own devcontainer.env
+devcontainer.env
+devcontainer_docker.env
+devcontainer-lock.json
