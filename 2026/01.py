@@ -51,7 +51,7 @@ def run_a():
   """Run assignment a."""
 
   ## Read each line and add to list
-  lines = get_input_csv(input_filename, ",")
+  lines = get_input(input_filename)
 
   ## Count the number of occurrences of a given string.
   ##   Results in something like: Counter({'57': 6, '43': 5, '76': 4, '78': 3, '45': 2, '55': 1}) highest count first
@@ -70,7 +70,7 @@ def run_b():
   """Run assignment b."""
 
   ## Read each line and add to list
-  lines = get_input_csv(input_filename, ",")
+  lines = get_input(input_filename)
 
   ## Count the number of occurrences of a given string.
   ##   Results in something like: Counter({'57': 6, '43': 5, '76': 4, '78': 3, '45': 2, '55': 1}) highest count first
