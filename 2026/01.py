@@ -1,4 +1,4 @@
-### https://adventofcode.com/2025/day/2
+### https://adventofcode.com/2026/day/1
 
 ### Globals
 ## Input and output
